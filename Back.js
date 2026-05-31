@@ -8,7 +8,7 @@ app.use(cors());
 
 let lastMessage = "";
 
-// Flutter -> Server
+// Flutter يرسل رسالة
 app.post("/set-message", (req, res) => {
   const { message } = req.body;
 
@@ -24,17 +24,15 @@ app.post("/set-message", (req, res) => {
   console.log("📩 Received:", message);
 
   res.json({
-    success: true,
-    message: message
+    success: true
   });
 });
 
-// Unity -> Server
+// Unity يقرأ الرسالة مرة واحدة فقط
 app.get("/get-message", (req, res) => {
-
   const msg = lastMessage;
 
-  // امسح الرسالة بعد إرسالها
+  // امسح بعد الإرسال (مهم جدًا)
   lastMessage = "";
 
   res.json({
@@ -44,11 +42,11 @@ app.get("/get-message", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.send("Backend is running 🚀");
+  res.send("Backend running 🚀");
 });
 
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
