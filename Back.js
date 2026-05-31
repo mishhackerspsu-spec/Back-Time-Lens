@@ -31,9 +31,15 @@ app.post("/set-message", (req, res) => {
 
 // Unity -> Server
 app.get("/get-message", (req, res) => {
+
+  const msg = lastMessage;
+
+  // امسح الرسالة بعد إرسالها
+  lastMessage = "";
+
   res.json({
     success: true,
-    message: lastMessage
+    message: msg
   });
 });
 
